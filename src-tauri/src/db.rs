@@ -1213,7 +1213,7 @@ mod tests {
         duplicate.insert("hotkeyDictate".into(), "Ctrl+Shift+A".into());
         assert!(update_config_values(&mut conn, &duplicate).is_err());
         let mut duplicate_pause = HashMap::new();
-        duplicate_pause.insert("hotkeyPause".into(), "Ctrl+Alt+D".into());
+        duplicate_pause.insert("hotkeyPause".into(), defaults.hotkey_dictate.clone());
         assert!(update_config_values(&mut conn, &duplicate_pause).is_err());
         let mut shortcuts = HashMap::new();
         shortcuts.insert("hotkeyRecite".into(), "Ctrl+Alt+R".into());
