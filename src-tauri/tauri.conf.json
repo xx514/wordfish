@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WordFish",
+  "version": "1.0.0",
+  "identifier": "com.wordfish.app",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "bar",
+        "url": "index.html",
+        "visible": false,
+        "resizable": false,
+        "decorations": false,
+        "skipTaskbar": true,
+        "alwaysOnTop": true,
+        "transparent": true,
+        "focusable": false,
+        "center": false,
+        "title": "WordFish Bar"
+      },
+      {
+        "label": "manager",
+        "url": "manager.html",
+        "visible": true,
+        "resizable": true,
+        "decorations": true,
+        "skipTaskbar": false,
+        "center": true,
+        "width": 1280,
+        "height": 760,
+        "minWidth": 960,
+        "minHeight": 560,
+        "backgroundColor": "#151a21",
+        "title": "WordFish"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi", "dmg", "app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    }
+  }
+}

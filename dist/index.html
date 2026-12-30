@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordFish Bar</title>
+  <link rel="stylesheet" href="bar.css">
+</head>
+<body>
+  <!-- 底部答题条：贴底、无标题栏、实色背景；背诵与默写共用同一风格 -->
+  <div id="bar" class="bar" tabindex="-1">
+    <div id="dictateView" class="bar-view dictate-view">
+      <div class="bar-q">
+        <div id="question" class="main" title="当前题干">…</div>
+        <div id="questionSub" class="sub"></div>
+      </div>
+      <div class="answer-area">
+        <!-- 输入逻辑严格限定：仅默写模式且答题窗口显示并激活时启用本输入框 -->
+        <input
+          id="answer"
+          type="text"
+          disabled
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="输入英文答案，回车提交…"
+        >
+        <div class="input-foot">
+          <div id="feedback" class="feedback"></div>
+          <div id="hint" class="hint">Enter 提交</div>
+        </div>
+      </div>
+      <div class="bar-act">
+        <span id="stateBadge" class="state-badge">等待输入</span>
+      </div>
+    </div>
+
+    <div id="reciteView" class="bar-view recite-view" hidden>
+      <div class="recite-word-group">
+        <span id="reciteAnswer" class="recite-word"></span>
+        <span id="recitePhonetic" class="recite-phonetic"></span>
+      </div>
+      <span class="recite-divider" aria-hidden="true"></span>
+      <div class="recite-meaning-group">
+        <div id="reciteQuestion" class="recite-meaning"></div>
+        <div id="reciteNote" class="recite-note" hidden></div>
+      </div>
+      <div class="recite-right">
+        <div id="reciteProgress" class="recite-progress"></div>
+        <div class="recite-nav">
+          <button id="recitePrev" type="button">上一个</button>
+          <button id="reciteNext" type="button" class="primary">下一个</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="reciteDoneView" class="bar-view done-view" hidden>
+      <div class="done-text">本批背诵完成，是否进入默写模式？默写复用刚刚这一批单词。</div>
+      <div class="done-nav">
+        <button id="reciteDoneLater" type="button">暂不默写</button>
+        <button id="reciteDoneDictate" type="button" class="primary">进入默写</button>
+      </div>
+    </div>
+
+    <button id="barEnd" class="bar-end" type="button" title="结束本次练习">结束</button>
+    <!-- 默写反馈倒计时动画条 -->
+    <div id="countdown" class="countdown" hidden><div id="countdownBar" class="countdown-bar"></div></div>
+  </div>
+  <script src="bar.js"></script>
+</body>
+</html>

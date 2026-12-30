@@ -1,0 +1,29 @@
+[package]
+name = "wordfish"
+version = "1.0.0"
+description = "WordFish - local-only vocabulary bar tool"
+authors = ["WordFish Contributors"]
+edition = "2021"
+
+[lib]
+name = "wordfish_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+csv = "1"
+encoding_rs = "0.8"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true

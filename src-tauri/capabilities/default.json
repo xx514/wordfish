@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimum capability: frontend only talks to app-owned commands",
+  "windows": ["bar", "manager"],
+  "permissions": [
+    "core:default"
+  ]
+}
